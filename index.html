@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wild Horizons - Explore Amazing Destinations</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><span class="header-icon">🌍</span> <span class="header-text">Wild Horizons</span></h1>
+            <p class="subtitle">Discover the planet's most extraordinary places</p>
+        </header>
+
+        <div class="filters">
+            <div class="filter-group">
+                <label for="continentFilter">Filter by Continent</label>
+                <select id="continentFilter">
+                    <option value="">All Continents</option>
+                    <option value="Asia">Asia</option>
+                    <option value="Europe">Europe</option>
+                    <option value="North America">North America</option>
+                    <option value="South America">South America</option>
+                    <option value="Africa">Africa</option>
+                    <option value="Oceania">Oceania</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="countryFilter">Filter by Country</label>
+                <input type="text" id="countryFilter" placeholder="Enter country name...">
+            </div>
+
+            <div class="filter-group">
+                <label for="publicOnly">
+                    <input type="checkbox" id="publicOnly"> Only show public destinations
+                </label>
+            </div>
+
+            <button id="searchBtn" class="search-btn">Search</button>
+            <button id="clearBtn" class="clear-btn">Clear Filters</button>
+        </div>
+
+        <div id="loading" class="loading hidden">Loading destinations...</div>
+        <div id="error" class="error hidden"></div>
+        <div id="results" class="results"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
