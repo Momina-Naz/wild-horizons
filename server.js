@@ -15,28 +15,28 @@ const NODE_ENV = process.env.NODE_ENV || 'development'
 
 const server = http.createServer(async (req, res) => {
   try {
-    const urlObj = new URL(req.url, `http://${req.headers.host}`)
-    const queryObj = Object.fromEntries(urlObj.searchParams)
+  const urlObj = new URL(req.url, `http://${req.headers.host}`)
+  const queryObj = Object.fromEntries(urlObj.searchParams)
 
     // API Routes
-    if (urlObj.pathname === '/api' && req.method === 'GET') {
+  if (urlObj.pathname === '/api' && req.method === 'GET') {
       const destinations = await getDataFromDB()
-      let filteredData = getDataByQueryParams(destinations, queryObj)
-      sendJSONResponse(res, 200, filteredData)
+    let filteredData = getDataByQueryParams(destinations, queryObj)
+    sendJSONResponse(res, 200, filteredData)
       return
 
-    } else if (req.url.startsWith('/api/continent') && req.method === 'GET') {
+  } else if (req.url.startsWith('/api/continent') && req.method === 'GET') {
       const destinations = await getDataFromDB()
-      const continent = req.url.split('/').pop()
-      const filteredData = getDataByPathParams(destinations, 'continent', continent)
-      sendJSONResponse(res, 200, filteredData)
+    const continent = req.url.split('/').pop()
+    const filteredData = getDataByPathParams(destinations, 'continent', continent)
+    sendJSONResponse(res, 200, filteredData)
       return
 
-    } else if (req.url.startsWith('/api/country') && req.method === 'GET') {
+  } else if (req.url.startsWith('/api/country') && req.method === 'GET') {
       const destinations = await getDataFromDB()
-      const country = req.url.split('/').pop()
-      const filteredData = getDataByPathParams(destinations, 'country', country)
-      sendJSONResponse(res, 200, filteredData)
+    const country = req.url.split('/').pop()
+    const filteredData = getDataByPathParams(destinations, 'country', country)
+    sendJSONResponse(res, 200, filteredData)
       return
 
     } 

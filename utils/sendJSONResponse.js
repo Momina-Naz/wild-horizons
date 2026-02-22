@@ -1,4 +1,7 @@
 export const sendJSONResponse = (res, statusCode, payload) => {
+    // Support both Node.js http.ServerResponse and Vercel's Express-like response
+    const isVercelResponse = typeof res.status === 'function' && typeof res.json === 'function'
+    
     res.setHeader('Content-Type', 'application/json')
     
     // CORS Configuration
@@ -17,6 +20,12 @@ export const sendJSONResponse = (res, statusCode, payload) => {
         res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains')
     }
     
-    res.statusCode = statusCode
-    res.end(JSON.stringify(payload))
+    // Vercel uses Express-like response object
+    if (isVercelResponse) {
+        res.status(statusCode).json(payload)
+    } else {
+        // Node.js http.ServerResponse
+        res.statusCode = statusCode
+        res.end(JSON.stringify(payload))
+    }
 }
